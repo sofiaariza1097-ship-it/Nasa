@@ -1,0 +1,379 @@
+
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+
+  <title>ÓrbitaLab | Contacto</title>
+
+  <meta
+    name="description"
+    content="Formulario de contacto y registro de ÓrbitaLab, una plataforma educativa ficticia sobre ciencia y espacio."
+  />
+
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+
+  <link
+    href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=Space+Grotesk:wght@500;600;700&display=swap"
+    rel="stylesheet"
+  />
+
+  <link rel="stylesheet" href="./css/styles.css" />
+</head>
+
+<body>
+
+  <a class="skip-link" href="#contenido-principal">
+    Saltar al contenido
+  </a>
+
+  <!-- HEADER -->
+  <header class="site-header">
+    <div class="container header-inner">
+      <a class="brand" href="./index.html" aria-label="Ir al inicio de ÓrbitaLab">
+        Órbita<span>Lab</span>
+      </a>
+
+      <nav class="main-nav" aria-label="Navegación principal">
+        <ul class="nav-list">
+          <li>
+            <a href="./index.html" class="nav-link">Inicio</a>
+          </li>
+          <li>
+            <a href="./explorar.html" class="nav-link">Explorar</a>
+          </li>
+          <li>
+            <a
+              href="./contacto.html"
+              class="nav-link active"
+              aria-current="page"
+            >
+              Contacto
+            </a>
+          </li>
+        </ul>
+      </nav>
+    </div>
+  </header>
+
+  <!-- MAIN -->
+  <main id="contenido-principal">
+
+    <!-- ENCABEZADO DE LA PÁGINA -->
+    <section class="page-header">
+      <div class="container">
+        <h1>Contacto y registro</h1>
+        <p>
+          Completa el formulario para solicitar acceso a ÓrbitaLab.
+          Este es un formulario de demostración para un proyecto escolar.
+        </p>
+      </div>
+    </section>
+
+    <!-- CONTENIDO DE CONTACTO -->
+    <section class="section">
+      <div class="container contact-layout">
+
+        <!-- FORMULARIO -->
+        <section class="form-card">
+          <h2>Formulario de registro</h2>
+          <p class="form-note">
+            Los campos marcados por el navegador son obligatorios.
+            No utilices contraseñas reales.
+          </p>
+
+          <form
+            class="form-grid"
+            id="contact-form"
+            action="#"
+            method="get"
+          >
+
+            <!-- Fila 1: nombre y correo -->
+            <div class="form-row">
+              <div class="form-group">
+                <label for="nombre">Nombre completo</label>
+                <input
+                  type="text"
+                  id="nombre"
+                  name="nombre"
+                  placeholder="Ej: Ana Gómez"
+                  minlength="3"
+                  required
+                  autocomplete="name"
+                />
+              </div>
+
+              <div class="form-group">
+                <label for="correo">Correo electrónico</label>
+                <input
+                  type="email"
+                  id="correo"
+                  name="correo"
+                  placeholder="correo@ejemplo.com"
+                  required
+                  autocomplete="email"
+                />
+              </div>
+            </div>
+
+            <!-- Fila 2: contraseña y tipo de usuario -->
+            <div class="form-row">
+              <div class="form-group">
+                <label for="clave">Contraseña</label>
+                <input
+                  type="password"
+                  id="clave"
+                  name="clave"
+                  placeholder="Mínimo 8 caracteres"
+                  minlength="8"
+                  required
+                  autocomplete="new-password"
+                />
+                <small class="form-hint">
+                  Esta contraseña es solo una demostración.
+                </small>
+              </div>
+
+              <div class="form-group">
+                <label for="tipo-usuario">Tipo de usuario</label>
+                <select
+                  id="tipo-usuario"
+                  name="tipo_usuario"
+                  required
+                >
+                  <option value="" selected disabled hidden>
+                    Selecciona una opción
+                  </option>
+                  <option value="estudiante">Estudiante</option>
+                  <option value="docente">Docente</option>
+                  <option value="invitado">Invitado</option>
+                </select>
+              </div>
+            </div>
+
+            <!-- Fila 3: tema y nivel -->
+            <div class="form-row">
+              <div class="form-group">
+                <label for="tema">Tema de interés</label>
+                <select
+                  id="tema"
+                  name="tema"
+                  required
+                >
+                  <option value="" selected disabled hidden>
+                    Selecciona un tema
+                  </option>
+                  <option value="planetas">Planetas</option>
+                  <option value="misiones">Misiones espaciales</option>
+                  <option value="estrellas">Estrellas y galaxias</option>
+                  <option value="tecnologia">Tecnología espacial</option>
+                </select>
+              </div>
+
+              <div class="form-group">
+                <label for="nivel">Nivel educativo</label>
+                <select
+                  id="nivel"
+                  name="nivel"
+                  required
+                >
+                  <option value="" selected disabled hidden>
+                    Selecciona tu nivel
+                  </option>
+                  <option value="secundaria">Secundaria</option>
+                  <option value="media">Media</option>
+                  <option value="universidad">Universidad</option>
+                  <option value="otro">Otro</option>
+                </select>
+              </div>
+            </div>
+
+            <!-- Intereses adicionales -->
+            <fieldset class="form-check">
+              <legend>Intereses adicionales</legend>
+
+              <label for="interes-novedades">
+                <input
+                  type="checkbox"
+                  id="interes-novedades"
+                  name="intereses"
+                  value="novedades"
+                />
+                Recibir novedades del proyecto
+              </label>
+
+              <label for="interes-actividades">
+                <input
+                  type="checkbox"
+                  id="interes-actividades"
+                  name="intereses"
+                  value="actividades"
+                />
+                Participar en actividades educativas
+              </label>
+
+              <label for="interes-contenido">
+                <input
+                  type="checkbox"
+                  id="interes-contenido"
+                  name="intereses"
+                  value="contenido"
+                />
+                Ver contenido sobre ciencia y espacio
+              </label>
+            </fieldset>
+
+            <!-- Aceptación obligatoria -->
+            <div class="form-check-single">
+              <label for="acepta">
+                <input
+                  type="checkbox"
+                  id="acepta"
+                  name="acepta"
+                  required
+                />
+                Acepto que este es un proyecto escolar y que los datos no se
+                almacenan.
+              </label>
+            </div>
+
+            <!-- Mensaje -->
+            <div class="form-group">
+              <label for="mensaje">Mensaje o motivo de registro</label>
+              <textarea
+                id="mensaje"
+                name="mensaje"
+                placeholder="Cuéntanos qué te gustaría aprender sobre el espacio..."
+                minlength="10"
+                maxlength="300"
+                required
+              ></textarea>
+            </div>
+
+            <!-- Botones -->
+            <div class="form-actions">
+              <button type="submit" class="btn btn-primary">
+                Enviar registro
+              </button>
+
+              <button type="reset" class="btn btn-secondary">
+                Limpiar formulario
+              </button>
+            </div>
+
+            <!-- Mensaje de estado, útil si luego agregamos JavaScript -->
+            <p
+              class="form-status"
+              id="form-status"
+              role="status"
+              aria-live="polite"
+            ></p>
+
+            <p class="form-note">
+              Este formulario usa HTML5 semántico, validación básica con
+              required, minlength, type email y type password.
+            </p>
+
+          </form>
+        </section>
+
+        <!-- INFORMACIÓN ADICIONAL -->
+        <aside class="form-aside">
+          <h2>Información del proyecto</h2>
+
+          <p>
+            ÓrbitaLab es una plataforma educativa ficticia creada para la
+            asignatura de Programación de Software.
+          </p>
+
+          <ul class="info-list">
+            <li>
+              <span>Proyecto</span>
+              <span>ÓrbitaLab</span>
+            </li>
+            <li>
+              <span>Asignatura</span>
+              <span>Programación</span>
+            </li>
+            <li>
+              <span>Grado</span>
+              <span>Décimo</span>
+            </li>
+            <li>
+              <span>Correo ficticio</span>
+              <span>contacto@orbitalab.edu</span>
+            </li>
+          </ul>
+
+          <p class="form-note">
+            Este formulario no envía información a ningún servidor.
+          </p>
+        </aside>
+
+      </div>
+    </section>
+
+  </main>
+
+  <!-- FOOTER -->
+  <footer class="site-footer">
+    <div class="container footer-grid">
+
+      <div class="footer-brand">
+        <p class="footer-logo">
+          Órbita<span>Lab</span>
+        </p>
+        <p>
+          Explora el universo desde tu aula.
+        </p>
+      </div>
+
+      <nav class="footer-nav" aria-label="Navegación del pie de página">
+        <h2>Navegación</h2>
+        <ul>
+          <li>
+            <a href="./index.html">Inicio</a>
+          </li>
+          <li>
+            <a href="./explorar.html">Explorar</a>
+          </li>
+          <li>
+            <a href="./contacto.html">Contacto</a>
+          </li>
+        </ul>
+      </nav>
+
+      <div class="footer-project">
+        <h2>Proyecto</h2>
+        <p>
+          Proyecto académico de Programación de Software.
+        </p>
+        <p>
+          Grado décimo.
+        </p>
+      </div>
+
+    </div>
+
+    <div class="container footer-bottom">
+      <small>
+        © 2026 ÓrbitaLab. Proyecto educativo ficticio.
+      </small>
+    </div>
+  </footer>
+
+  <!--
+    Opcional:
+    Si quieres mostrar un mensaje de confirmación sin recargar la página,
+    crea la carpeta js, crea el archivo js/script.js y descomenta esta línea:
+  -->
+  <!-- <script src="./js/script.js" defer></script> -->
+
+</body>
+</html>
+
+</body>
+</html>

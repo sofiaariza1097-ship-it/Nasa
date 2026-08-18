@@ -1,0 +1,1192 @@
+/* ========================================================= */
+/* VARIABLES GLOBALES */
+/* ========================================================= */
+
+:root {
+  /* Colores */
+  --color-fondo: #060a1a;
+  --color-superficie: #111838;
+  --color-superficie-clara: #1b2450;
+  --color-texto: #f8fafc;
+  --color-texto-secundario: #c3cbe8;
+
+  --color-primario: #6c8cff;
+  --color-acento: #4cc9f0;
+  --color-secundario: #a78bfa;
+
+  --color-exito: #34d399;
+  --color-error: #f87171;
+
+  --color-borde: rgba(160, 180, 255, 0.18);
+
+  /* Bordes */
+  --radio-tarjeta: 18px;
+  --radio-boton: 999px;
+
+  /* Layout */
+  --ancho-contenedor: 1200px;
+}
+
+/* ========================================================= */
+/* RESET BÁSICO */
+/* ========================================================= */
+
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
+
+html {
+  scroll-behavior: smooth;
+}
+
+body {
+  font-family: "Inter", system-ui, -apple-system, sans-serif;
+  background-color: var(--color-fondo);
+  color: var(--color-texto);
+  line-height: 1.6;
+  overflow-wrap: break-word;
+}
+
+img,
+svg,
+video {
+  max-width: 100%;
+  height: auto;
+  display: block;
+}
+
+ul {
+  list-style: none;
+}
+
+a {
+  text-decoration: none;
+  color: inherit;
+}
+
+a:focus-visible {
+  outline: 2px solid var(--color-acento);
+  outline-offset: 2px;
+  border-radius: 6px;
+}
+
+button,
+input,
+select,
+textarea {
+  font: inherit;
+}
+
+h1,
+h2,
+h3,
+.brand,
+.footer-logo {
+  font-family: "Space Grotesk", "Inter", sans-serif;
+  line-height: 1.2;
+}
+
+/* ========================================================= */
+/* UTILIDADES GENERALES */
+/* ========================================================= */
+
+.container {
+  width: min(100% - 2rem, var(--ancho-contenedor));
+  margin-inline: auto;
+}
+
+.section {
+  padding-block: 3rem;
+}
+
+.skip-link {
+  position: absolute;
+  top: -100px;
+  left: 1rem;
+  z-index: 100;
+  background: #ffffff;
+  color: #000000;
+  padding: 0.75rem 1rem;
+  border-radius: 8px;
+  font-weight: 600;
+  transition: top 0.2s ease;
+}
+
+.skip-link:focus {
+  top: 1rem;
+}
+
+/* ========================================================= */
+/* BOTONES */
+/* ========================================================= */
+
+.btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-height: 48px;
+  padding: 0.85rem 1.5rem;
+  border-radius: var(--radio-boton);
+  border: 1px solid transparent;
+  font-weight: 600;
+  transition:
+    transform 0.2s ease,
+    background-color 0.2s ease,
+    border-color 0.2s ease,
+    color 0.2s ease,
+    filter 0.2s ease;
+}
+
+.btn:focus-visible {
+  outline: 2px solid var(--color-acento);
+  outline-offset: 3px;
+}
+
+.btn-primary {
+  background-color: var(--color-acento);
+  color: #041018;
+}
+
+.btn-primary:hover {
+  transform: translateY(-2px);
+  filter: brightness(1.06);
+}
+
+.btn-secondary {
+  background-color: transparent;
+  border-color: var(--color-borde);
+  color: var(--color-texto);
+}
+
+.btn-secondary:hover {
+  transform: translateY(-2px);
+  background-color: rgba(160, 180, 255, 0.08);
+  border-color: rgba(160, 180, 255, 0.35);
+}
+
+/* ========================================================= */
+/* HEADER */
+/* ========================================================= */
+
+.site-header {
+  position: sticky;
+  top: 0;
+  z-index: 50;
+  background-color: rgba(6, 10, 26, 0.92);
+  border-bottom: 1px solid var(--color-borde);
+  backdrop-filter: blur(6px);
+}
+
+.header-inner {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 1rem;
+  padding-block: 1rem;
+}
+
+.brand {
+  font-size: 1.4rem;
+  font-weight: 700;
+  letter-spacing: 0.02em;
+}
+
+.brand span,
+.footer-logo span {
+  color: var(--color-acento);
+}
+
+.main-nav {
+  width: 100%;
+}
+
+.nav-list {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 0.5rem;
+}
+
+.nav-link {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-height: 44px;
+  padding: 0.55rem 1rem;
+  border-radius: var(--radio-boton);
+  color: var(--color-texto-secundario);
+  font-weight: 500;
+  transition:
+    background-color 0.2s ease,
+    color 0.2s ease;
+}
+
+.nav-link:hover {
+  color: var(--color-texto);
+  background-color: rgba(108, 140, 255, 0.14);
+}
+
+.nav-link:focus-visible {
+  outline: 2px solid var(--color-acento);
+  outline-offset: 2px;
+}
+
+.nav-link.active {
+  color: var(--color-acento);
+  background-color: rgba(76, 201, 240, 0.12);
+}
+
+/* ========================================================= */
+/* HERO */
+/* ========================================================= */
+
+.hero {
+  padding-block: 3rem 3.5rem;
+  background:
+    radial-gradient(
+      circle at top right,
+      rgba(108, 140, 255, 0.18),
+      transparent 30%
+    ),
+    radial-gradient(
+      circle at bottom left,
+      rgba(76, 201, 240, 0.12),
+      transparent 28%
+    );
+}
+
+.hero-inner {
+  display: grid;
+  gap: 2rem;
+}
+
+.tag {
+  display: inline-flex;
+  align-items: center;
+  width: fit-content;
+  padding: 0.45rem 0.9rem;
+  margin-bottom: 1rem;
+  border: 1px solid rgba(76, 201, 240, 0.25);
+  background-color: rgba(76, 201, 240, 0.1);
+  color: var(--color-acento);
+  border-radius: var(--radio-boton);
+  font-size: 0.85rem;
+  font-weight: 600;
+}
+
+.hero h1 {
+  font-size: clamp(2rem, 5vw, 3.5rem);
+  max-width: 15ch;
+  margin-bottom: 1rem;
+}
+
+.hero-text {
+  color: var(--color-texto-secundario);
+  max-width: 60ch;
+  margin-bottom: 1.5rem;
+}
+
+.hero-actions {
+  display: flex;
+  flex-direction: column;
+  gap: 1rem;
+}
+
+.hero-visual {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+}
+
+.planet-card {
+  width: min(100%, 320px);
+  background: linear-gradient(
+    160deg,
+    var(--color-superficie),
+    var(--color-superficie-clara)
+  );
+  border: 1px solid var(--color-borde);
+  border-radius: 24px;
+  padding: 2rem 1.5rem;
+  display: grid;
+  justify-items: center;
+  gap: 1.25rem;
+  box-shadow: 0 20px 40px rgba(0, 0, 0, 0.25);
+}
+
+.planet-circle {
+  width: min(180px, 55vw);
+  aspect-ratio: 1 / 1;
+  border-radius: 50%;
+  background:
+    radial-gradient(
+      circle at 30% 30%,
+      rgba(105, 0, 0, 0.85),
+      var(--color-acento) 24%,
+      #b12b2b 65%,
+      var(--color-superficie) 100%
+    );
+  box-shadow: 0 0 40px rgba(224, 133, 59, 0.25);
+}
+
+.planet-info {
+  text-align: center;
+  display: grid;
+  gap: 0.25rem;
+}
+
+.planet-name {
+  font-family: "Space Grotesk", sans-serif;
+  font-weight: 700;
+  font-size: 1.2rem;
+}
+
+.planet-data {
+  color: var(--color-texto-secundario);
+  font-size: 0.95rem;
+}
+
+/* ========================================================= */
+/* ENCABEZADOS DE SECCIÓN */
+/* ========================================================= */
+
+.section-header {
+  display: grid;
+  gap: 0.75rem;
+  margin-bottom: 1.75rem;
+  max-width: 70ch;
+}
+
+.section-header h2 {
+  font-size: clamp(1.6rem, 3vw, 2.2rem);
+}
+
+.section-header p {
+  color: var(--color-texto-secundario);
+}
+
+/* ========================================================= */
+/* GRIDS DE TARJETAS */
+/* ========================================================= */
+
+.card-grid,
+.category-grid,
+.feature-grid {
+  display: grid;
+  gap: 1.5rem;
+}
+
+.card-grid {
+  grid-template-columns: minmax(0, 1fr);
+}
+
+.category-grid {
+  grid-template-columns: minmax(0, 1fr);
+}
+
+.feature-grid {
+  grid-template-columns: minmax(0, 1fr);
+}
+
+/* ========================================================= */
+/* TARJETAS */
+/* ========================================================= */
+
+.card {
+  display: flex;
+  flex-direction: column;
+  background:
+    linear-gradient(
+      160deg,
+      var(--color-superficie),
+      rgba(27, 36, 80, 0.75)
+    );
+  border: 1px solid var(--color-borde);
+  border-radius: var(--radio-tarjeta);
+  overflow: hidden;
+  transition:
+    transform 0.2s ease,
+    border-color 0.2s ease,
+    box-shadow 0.2s ease;
+}
+
+.card:hover {
+  transform: translateY(-5px);
+  border-color: rgba(76, 201, 240, 0.35);
+  box-shadow: 0 18px 35px rgba(0, 0, 0, 0.28);
+}
+
+.card-cover {
+  min-height: 170px;
+  background:
+    radial-gradient(
+      circle at 20% 20%,
+      rgba(255, 255, 255, 0.14),
+      transparent 25%
+    ),
+    linear-gradient(
+      135deg,
+      rgba(108, 140, 255, 0.35),
+      rgba(76, 201, 240, 0.18),
+      rgba(167, 139, 250, 0.28)
+    );
+}
+
+.card-body {
+  padding: 1.25rem;
+  display: grid;
+  gap: 0.7rem;
+}
+
+.card-tag {
+  justify-self: start;
+  padding: 0.35rem 0.75rem;
+  border-radius: var(--radio-boton);
+  background-color: rgba(167, 139, 250, 0.14);
+  color: var(--color-secundario);
+  font-size: 0.78rem;
+  font-weight: 700;
+  letter-spacing: 0.02em;
+  text-transform: uppercase;
+}
+
+.card h3 {
+  font-size: 1.15rem;
+}
+
+.card p {
+  color: var(--color-texto-secundario);
+  font-size: 0.95rem;
+}
+
+.category-card,
+.feature-card {
+  background-color: var(--color-superficie);
+}
+
+.category-card .card-body,
+.feature-card .card-body {
+  padding: 1.4rem;
+}
+
+.category-card h3,
+.feature-card h3 {
+  margin-bottom: 0.35rem;
+}
+
+/* ========================================================= */
+/* CTA FINAL */
+/* ========================================================= */
+
+.cta-section {
+  padding-block: 4rem;
+}
+
+.cta-box {
+  display: grid;
+  gap: 1.5rem;
+  padding: 2rem 1.5rem;
+  border-radius: 24px;
+  border: 1px solid var(--color-borde);
+  background:
+    linear-gradient(
+      135deg,
+      rgba(108, 140, 255, 0.2),
+      rgba(76, 201, 240, 0.12)
+    );
+}
+
+.cta-content {
+  display: grid;
+  gap: 0.75rem;
+}
+
+.cta-content p {
+  color: var(--color-texto-secundario);
+}
+
+.cta-actions {
+  display: flex;
+  flex-direction: column;
+  gap: 1rem;
+}
+
+/* ========================================================= */
+/* FOOTER */
+/* ========================================================= */
+
+.site-footer {
+  border-top: 1px solid var(--color-borde);
+  background-color: rgba(3, 6, 14, 0.65);
+  padding-top: 3rem;
+}
+
+.footer-grid {
+  display: grid;
+  gap: 2rem;
+  padding-bottom: 2rem;
+}
+
+.footer-brand {
+  display: grid;
+  gap: 0.5rem;
+}
+
+.footer-logo {
+  font-size: 1.3rem;
+  font-weight: 700;
+}
+
+.site-footer h2 {
+  font-size: 1rem;
+  margin-bottom: 1rem;
+  color: var(--color-texto);
+}
+
+.site-footer p,
+.site-footer small,
+.site-footer a {
+  color: var(--color-texto-secundario);
+}
+
+.footer-nav ul {
+  display: grid;
+  gap: 0.75rem;
+}
+
+.footer-nav a {
+  transition: color 0.2s ease;
+}
+
+.footer-nav a:hover {
+  color: var(--color-acento);
+}
+
+.footer-bottom {
+  border-top: 1px solid rgba(160, 180, 255, 0.12);
+  padding-block: 1.25rem;
+}
+
+/* ========================================================= */
+/* PÁGINAS INTERNAS */
+/* ========================================================= */
+
+.page-header {
+  padding-block: 3rem 1rem;
+}
+
+.page-header h1 {
+  font-size: clamp(2rem, 4vw, 3rem);
+  margin-bottom: 0.75rem;
+}
+
+.page-header p {
+  color: var(--color-texto-secundario);
+  max-width: 70ch;
+}
+
+/* ========================================================= */
+/* FORMULARIOS */
+/* ========================================================= */
+
+.contact-layout {
+  display: grid;
+  gap: 2rem;
+  align-items: start;
+}
+
+.form-card {
+  background-color: var(--color-superficie);
+  border: 1px solid var(--color-borde);
+  border-radius: 24px;
+  padding: 1.5rem;
+}
+
+.form-grid {
+  display: grid;
+  gap: 1.25rem;
+}
+
+.form-row {
+  display: grid;
+  gap: 1.25rem;
+}
+
+.form-group {
+  display: grid;
+  gap: 0.5rem;
+}
+
+.form-group label {
+  font-weight: 600;
+  font-size: 0.95rem;
+}
+
+.form-group input,
+.form-group select,
+.form-group textarea {
+  width: 100%;
+  min-height: 48px;
+  background-color: #0b1125;
+  color: var(--color-texto);
+  border: 1px solid var(--color-borde);
+  border-radius: 14px;
+  padding: 0.85rem 1rem;
+  transition:
+    border-color 0.2s ease,
+    box-shadow 0.2s ease;
+}
+
+.form-group textarea {
+  min-height: 140px;
+  resize: vertical;
+}
+
+.form-group input::placeholder,
+.form-group textarea::placeholder {
+  color: rgba(195, 203, 232, 0.65);
+}
+
+.form-group input:focus,
+.form-group select:focus,
+.form-group textarea:focus {
+  outline: none;
+  border-color: var(--color-acento);
+  box-shadow: 0 0 0 3px rgba(76, 201, 240, 0.16);
+}
+
+.form-check {
+  display: grid;
+  gap: 0.75rem;
+}
+
+.form-check label {
+  display: flex;
+  align-items: flex-start;
+  gap: 0.6rem;
+  color: var(--color-texto-secundario);
+}
+
+.form-check input {
+  width: 1.1rem;
+  height: 1.1rem;
+  accent-color: var(--color-acento);
+}
+
+.form-actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 1rem;
+  padding-top: 0.5rem;
+}
+
+.form-note {
+  color: var(--color-texto-secundario);
+  font-size: 0.9rem;
+}
+
+.form-aside {
+  background-color: var(--color-superficie);
+  border: 1px solid var(--color-borde);
+  border-radius: 24px;
+  padding: 1.5rem;
+  display: grid;
+  gap: 1rem;
+}
+
+/* ========================================================= */
+/* MEDIA QUERIES - MOBILE FIRST */
+/* ========================================================= */
+
+/* Móviles grandes */
+@media (min-width: 600px) {
+  .hero-actions,
+  .cta-actions {
+    flex-direction: row;
+    flex-wrap: wrap;
+  }
+}
+
+/* Tablets */
+@media (min-width: 768px) {
+  .header-inner {
+    flex-direction: row;
+    justify-content: space-between;
+  }
+
+  .main-nav {
+    width: auto;
+  }
+
+  .nav-list {
+    justify-content: flex-end;
+    gap: 0.75rem;
+  }
+
+  .card-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+
+  .category-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+
+  .feature-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+
+  .footer-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+
+  .form-row {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+
+/* Escritorio */
+@media (min-width: 1024px) {
+  .hero-inner {
+    grid-template-columns: minmax(0, 1.1fr) minmax(0, 0.9fr);
+    align-items: center;
+  }
+
+  .card-grid {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+  }
+
+  .category-grid {
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+  }
+
+  .feature-grid {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+  }
+
+  .cta-box {
+    grid-template-columns: minmax(0, 1fr) auto;
+    align-items: center;
+  }
+
+  .footer-grid {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+  }
+
+  .contact-layout {
+    grid-template-columns: minmax(0, 1.8fr) minmax(0, 0.9fr);
+  }
+}
+
+/* Accesibilidad: reducir animaciones */
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+
+  *,
+  *::before,
+  *::after {
+    transition-duration: 0.01ms !important;
+    animation-duration: 0.01ms !important;
+  }
+  planet-grid {
+  display: grid;
+  gap: 1.5rem;
+  grid-template-columns: minmax(0, 1fr);
+}
+
+/* Caja espacial donde va cada planeta */
+.planet-media {
+  display: grid;
+  place-items: center;
+  padding: 2.25rem 1.5rem;
+  border-bottom: 1px solid var(--color-borde);
+  background-image:
+    radial-gradient(1px 1px at 18% 28%, rgba(255, 255, 255, 0.8) 50%, transparent 51%),
+    radial-gradient(1.5px 1.5px at 72% 18%, rgba(255, 255, 255, 0.6) 50%, transparent 51%),
+    radial-gradient(1px 1px at 84% 62%, rgba(255, 255, 255, 0.7) 50%, transparent 51%),
+    radial-gradient(1.5px 1.5px at 32% 78%, rgba(255, 255, 255, 0.5) 50%, transparent 51%),
+    radial-gradient(1px 1px at 55% 45%, rgba(255, 255, 255, 0.4) 50%, transparent 51%),
+    linear-gradient(160deg, #0a1024, #101736);
+}
+
+/* Esfera base de todos los planetas */
+.planet-visual {
+  width: clamp(130px, 60%, 190px);
+  aspect-ratio: 1 / 1;
+  border-radius: 50%;
+  box-shadow:
+    0 14px 30px rgba(0, 0, 0, 0.35),
+    inset -16px -12px 30px rgba(0, 0, 0, 0.45);
+  transition: transform 0.25s ease;
+}
+
+.planet-item:hover .planet-visual {
+  transform: scale(1.05);
+}
+
+/* Colores de cada planeta */
+
+.planeta-mercurio {
+  background: radial-gradient(circle at 30% 30%, #d9d9d9, #9a9a9a 45%, #565656 82%);
+}
+
+.planeta-venus {
+  background: radial-gradient(circle at 30% 30%, #ffe9b8, #f2b96a 45%, #c46f2a 82%);
+}
+
+.planeta-tierra {
+  background:
+    radial-gradient(circle at 62% 42%, rgba(64, 145, 108, 0.85) 0 12%, transparent 13%),
+    radial-gradient(circle at 38% 62%, rgba(64, 145, 108, 0.85) 0 9%, transparent 10%),
+    radial-gradient(circle at 30% 30%, #9fd8ff, #2f86d6 45%, #123f75 82%);
+}
+
+.planeta-marte {
+  background: radial-gradient(circle at 30% 30%, #ffb28a, #d9694a 45%, #8c2f1f 82%);
+}
+
+.planeta-jupiter {
+  background:
+    radial-gradient(circle at 30% 30%, rgba(255, 255, 255, 0.35), transparent 45%),
+    repeating-linear-gradient(
+      12deg,
+      #e3b27e 0 14%,
+      #c98a52 14% 26%,
+      #efd5ac 26% 38%,
+      #b97a4a 38% 52%
+    );
+}
+
+.planeta-saturno {
+  position: relative;
+  background:
+    radial-gradient(circle at 30% 30%, rgba(255, 255, 255, 0.35), transparent 45%),
+    repeating-linear-gradient(
+      10deg,
+      #e8cf9a 0 16%,
+      #d1ab66 16% 30%,
+      #f2e3bb 30% 44%,
+      #c69a55 44% 58%
+    );
+}
+
+/* Anillo de Saturno */
+.planeta-saturno::after {
+  content: "";
+  position: absolute;
+  top: 50%;
+  left: -16%;
+  width: 132%;
+  height: 26%;
+  border-radius: 50%;
+  border: 6px solid rgba(226, 200, 150, 0.65);
+  transform: translateY(-50%) rotate(-14deg);
+  pointer-events: none;
+}
+
+.planeta-urano {
+  background: radial-gradient(circle at 30% 30%, #dbfbff, #86d8e4 45%, #3d9fb2 82%);
+}
+
+.planeta-neptuno {
+  background: radial-gradient(circle at 30% 30%, #a4bcff, #4f6fe0 45%, #1c3a9e 82%);
+}
+
+/* Datos del planeta */
+.planet-stats {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 0.6rem;
+  margin-top: 0.25rem;
+}
+
+.planet-stat {
+  display: grid;
+  gap: 0.15rem;
+  padding: 0.6rem 0.7rem;
+  background-color: rgba(27, 36, 80, 0.55);
+  border: 1px solid var(--color-borde);
+  border-radius: 12px;
+}
+
+.planet-stat dt {
+  font-size: 0.7rem;
+  text-transform: uppercase;
+  letter-spacing: 0.06em;
+  color: var(--color-texto-secundario);
+}
+
+.planet-stat dd {
+  font-weight: 600;
+  font-size: 0.92rem;
+}
+
+/* Historia */
+.planet-history {
+  border-top: 1px dashed rgba(160, 180, 255, 0.25);
+  padding-top: 0.75rem;
+  font-size: 0.9rem;
+}
+
+/* ========================================================= */
+/* SECCIÓN MISIONES */
+/* ========================================================= */
+
+.mission-meta {
+  display: grid;
+  gap: 0.5rem;
+  margin-top: 0.35rem;
+}
+
+.mission-meta li {
+  display: flex;
+  justify-content: space-between;
+  gap: 1rem;
+  padding-bottom: 0.5rem;
+  border-bottom: 1px dashed rgba(160, 180, 255, 0.18);
+  color: var(--color-texto-secundario);
+  font-size: 0.9rem;
+}
+
+.mission-meta li span:last-child {
+  color: var(--color-texto);
+  font-weight: 600;
+  text-align: right;
+}
+
+/* ========================================================= */
+/* SECCIÓN GALERÍA */
+/* ========================================================= */
+
+.gallery-grid {
+  display: grid;
+  gap: 1.5rem;
+  grid-template-columns: minmax(0, 1fr);
+}
+
+.gallery-item {
+  border: 1px solid var(--color-borde);
+  border-radius: var(--radio-tarjeta);
+  overflow: hidden;
+  background-color: var(--color-superficie);
+  transition:
+    transform 0.2s ease,
+    border-color 0.2s ease;
+}
+
+.gallery-item:hover {
+  transform: translateY(-4px);
+  border-color: rgba(76, 201, 240, 0.35);
+}
+
+.gallery-visual {
+  position: relative;
+  aspect-ratio: 4 / 3;
+}
+
+.gallery-item figcaption {
+  padding: 0.9rem 1rem;
+  color: var(--color-texto-secundario);
+  font-size: 0.9rem;
+}
+
+/* Visuales de la galería */
+
+.gv-nebulosa {
+  background:
+    radial-gradient(circle at 30% 35%, rgba(167, 139, 250, 0.8), transparent 40%),
+    radial-gradient(circle at 70% 60%, rgba(76, 201, 240, 0.6), transparent 45%),
+    radial-gradient(1px 1px at 20% 80%, rgba(255, 255, 255, 0.8) 50%, transparent 51%),
+    linear-gradient(135deg, #131a3d, #24144d);
+}
+
+.gv-galaxia {
+  background:
+    radial-gradient(circle at center, #060a1a 0 16%, transparent 17%),
+    conic-gradient(from 40deg, #1b2450, #6c8cff, #a78bfa, #4cc9f0, #1b2450);
+}
+
+.gv-luna {
+  background:
+    radial-gradient(circle at 65% 30%, rgba(0, 0, 0, 0.35) 0 8%, transparent 9%),
+    radial-gradient(circle at 40% 60%, rgba(0, 0, 0, 0.3) 0 6%, transparent 7%),
+    radial-gradient(circle at 75% 65%, rgba(0, 0, 0, 0.3) 0 5%, transparent 6%),
+    radial-gradient(circle at 30% 30%, #f1f1f1, #cfcfcf 45%, #8f8f8f 85%);
+}
+
+.gv-cohete {
+  background:
+    linear-gradient(
+      135deg,
+      transparent 52%,
+      rgba(255, 196, 120, 0.4) 53%,
+      rgba(255, 196, 120, 0.15) 62%,
+      transparent 63%
+    ),
+    radial-gradient(1.5px 1.5px at 70% 25%, rgba(255, 255, 255, 0.8) 50%, transparent 51%),
+    linear-gradient(160deg, #0a1024, #1b2450);
+}
+
+.gv-estrellas {
+  background-image:
+    radial-gradient(1.5px 1.5px at 15% 25%, rgba(255, 255, 255, 0.9) 50%, transparent 51%),
+    radial-gradient(1px 1px at 35% 65%, rgba(255, 255, 255, 0.8) 50%, transparent 51%),
+    radial-gradient(2px 2px at 55% 35%, rgba(255, 255, 255, 0.9) 50%, transparent 51%),
+    radial-gradient(1px 1px at 75% 75%, rgba(255, 255, 255, 0.7) 50%, transparent 51%),
+    radial-gradient(1.5px 1.5px at 88% 40%, rgba(255, 255, 255, 0.8) 50%, transparent 51%),
+    linear-gradient(160deg, #05081a, #101736);
+}
+
+.gv-aurora {
+  background:
+    repeating-linear-gradient(115deg, rgba(52, 211, 153, 0.25) 0 12%, transparent 12% 26%),
+    radial-gradient(1px 1px at 30% 20%, rgba(255, 255, 255, 0.7) 50%, transparent 51%),
+    linear-gradient(180deg, #06101f, #0a2436);
+}
+
+/* ========================================================= */
+/* RESPONSIVE PARA EXPLORAR */
+/* ========================================================= */
+
+@media (min-width: 768px) {
+  .planet-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+
+  .gallery-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+
+@media (min-width: 1024px) {
+  .planet-grid {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+  }
+
+  .gallery-grid {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+  }
+}
+
+@media (min-width: 1280px) {
+  .planet-grid {
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+  }
+}
+/* ========================================================= */
+/* ESTILOS PARA CONTACTO.HTML */
+/* ========================================================= */
+
+fieldset {
+  border: 0;
+  padding: 0;
+  margin: 0;
+}
+
+.form-card h2 {
+  font-size: 1.4rem;
+  margin-bottom: 0.5rem;
+}
+
+.form-aside h2 {
+  font-size: 1.2rem;
+  margin-bottom: 0.75rem;
+}
+
+.form-aside p {
+  color: var(--color-texto-secundario);
+}
+
+.form-note {
+  margin-top: 0.75rem;
+}
+
+.form-hint {
+  font-size: 0.85rem;
+  color: var(--color-texto-secundario);
+}
+
+/* Grupo de checkboxes */
+.form-check legend {
+  font-weight: 600;
+  font-size: 0.95rem;
+  margin-bottom: 0.5rem;
+}
+
+.form-check label {
+  cursor: pointer;
+}
+
+.form-check input {
+  flex-shrink: 0;
+  margin-top: 0.2rem;
+}
+
+/* Checkbox obligatorio */
+.form-check-single {
+  display: grid;
+  gap: 0.5rem;
+}
+
+.form-check-single label {
+  display: flex;
+  align-items: flex-start;
+  gap: 0.6rem;
+  cursor: pointer;
+  color: var(--color-texto-secundario);
+}
+
+.form-check-single input {
+  width: 1.1rem;
+  height: 1.1rem;
+  accent-color: var(--color-acento);
+  flex-shrink: 0;
+  margin-top: 0.2rem;
+}
+
+/* Mensaje de estado del formulario */
+.form-status {
+  display: none;
+  margin-top: 0.75rem;
+  font-weight: 600;
+}
+
+.form-status.visible {
+  display: block;
+}
+
+.form-status.success {
+  color: var(--color-exito);
+}
+
+.form-status.error {
+  color: var(--color-error);
+}
+
+/* Lista informativa del aside */
+.info-list {
+  display: grid;
+  gap: 0.6rem;
+}
+
+.info-list li {
+  display: flex;
+  justify-content: space-between;
+  gap: 1rem;
+  font-size: 0.9rem;
+  color: var(--color-texto-secundario);
+  border-bottom: 1px dashed rgba(160, 180, 255, 0.18);
+  padding-bottom: 0.45rem;
+}
+
+.info-list li span:last-child {
+  color: var(--color-texto);
+  font-weight: 600;
+  text-align: right;
+}
+}
